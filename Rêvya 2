@@ -1,0 +1,92 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>Rêvya ✨</title>
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<style>
+body {
+  margin: 0;
+  font-family: Arial;
+  background: linear-gradient(to right, #1a1a1a, #4b0082);
+  color: white;
+  text-align: center;
+  padding: 20px;
+}
+textarea {
+  width: 80%;
+  padding: 10px;
+  border-radius: 10px;
+}
+button {
+  padding: 10px 20px;
+  border-radius: 10px;
+  background: pink;
+  border: none;
+}
+.card {
+  background: white;
+  color: black;
+  margin-top: 20px;
+  padding: 15px;
+  border-radius: 10px;
+}
+img {
+  width: 100%;
+  border-radius: 10px;
+  margin-top: 10px;
+}
+</style>
+</head>
+
+<body>
+
+<h1>Rêvya ✨</h1>
+<p>Your AI Fashion Assistant 💖</p>
+
+<textarea id="question" placeholder="Ask for outfit ideas..."></textarea>
+<br><br>
+<button onclick="askAI()">Ask AI</button>
+
+<div id="response" class="card" style="display:none;"></div>
+
+<script>
+async function askAI() {
+  const q = document.getElementById("question").value;
+
+  const res = await fetch("https://api.openai.com/v1/chat/completions", {
+    method: "POST",
+    headers: {
+      "Content-Type": "application/json",
+      
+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
+    },
+    body: JSON.stringify({
+      model: "gpt-4o-mini",
+      messages: [
+        {
+          role: "system",
+          content: "You are a polite AI fashion stylist. Give aesthetic outfit ideas."
+        },
+        { role: "user", content: q }
+      ]
+    })
+  });
+
+  const data = await res.json();
+  const text = data.choices[0].message.content;
+
+  document.getElementById("response").style.display = "block";
+  document.getElementById("response").innerHTML = `
+    <p>${text}</p>
+    <img src="https://images.unsplash.com/photo-1520975922284-9f8c0d6b0a64">
+    <br><br>
+    <a href="https://www.amazon.in" target="_blank">
+      <button>Buy this look</button>
+    </a>
+  `;
+}
+</script>
+
+</body>
+</html>
